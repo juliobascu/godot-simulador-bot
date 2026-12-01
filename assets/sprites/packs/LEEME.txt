@@ -1,0 +1,3 @@
+# Crea una subcarpeta por pack, ej: mi_pack/
+# Dentro: human.png, robot.png, etc.
+# Luego pon el nombre en ../active_pack.txt

@@ -1,0 +1,262 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqecosistema_main"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/debug/world_renderer.gd" id="2_world"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_panel.tscn" id="3_debug"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.22, 0.18, 1)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Toolbar" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_override_constants/separation = 8
+modulate = Color(1, 1, 1, 1)
+
+[node name="PadL" type="Control" parent="VBox/Toolbar"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="BtnPause" type="Button" parent="VBox/Toolbar"]
+layout_mode = 2
+text = "Pausa"
+
+[node name="Btn05" type="Button" parent="VBox/Toolbar"]
+layout_mode = 2
+text = "0.5x"
+
+[node name="Btn1" type="Button" parent="VBox/Toolbar"]
+layout_mode = 2
+text = "1x"
+
+[node name="Btn2" type="Button" parent="VBox/Toolbar"]
+layout_mode = 2
+text = "2x"
+
+[node name="Btn5" type="Button" parent="VBox/Toolbar"]
+layout_mode = 2
+text = "5x"
+
+[node name="BtnStep" type="Button" parent="VBox/Toolbar"]
+layout_mode = 2
+text = "1 tick"
+
+[node name="CreditsLabel" type="Label" parent="VBox/Toolbar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = "$ 0"
+
+[node name="BtnToggleData" type="Button" parent="VBox/Toolbar"]
+layout_mode = 2
+text = "Datos ▸"
+
+[node name="SpeedLabel" type="Label" parent="VBox/Toolbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = ""
+
+[node name="BuildBar" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+theme_override_constants/separation = 6
+
+[node name="PadB" type="Control" parent="VBox/BuildBar"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="BtnInspect" type="Button" parent="VBox/BuildBar"]
+layout_mode = 2
+text = "Comandar"
+
+[node name="BtnPlaceRobot" type="Button" parent="VBox/BuildBar"]
+layout_mode = 2
+text = "Robot"
+
+[node name="BtnPlacePanel" type="Button" parent="VBox/BuildBar"]
+layout_mode = 2
+text = "Panel"
+
+[node name="BtnPlaceCharger" type="Button" parent="VBox/BuildBar"]
+layout_mode = 2
+text = "Carga"
+
+[node name="BtnPlaceSmelter" type="Button" parent="VBox/BuildBar"]
+layout_mode = 2
+text = "Fund"
+
+[node name="BtnPlaceFactory" type="Button" parent="VBox/BuildBar"]
+layout_mode = 2
+text = "Fab"
+
+[node name="BtnPlaceWarehouse" type="Button" parent="VBox/BuildBar"]
+layout_mode = 2
+text = "Alm"
+
+[node name="Sep2" type="Control" parent="VBox/BuildBar"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="BtnContinue" type="Button" parent="VBox/BuildBar"]
+layout_mode = 2
+text = "Continuar"
+
+[node name="BtnRestart" type="Button" parent="VBox/BuildBar"]
+layout_mode = 2
+text = "Reiniciar"
+
+[node name="ModeHint" type="Label" parent="VBox/BuildBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6, 0.78, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+visible = false
+text = ""
+
+[node name="RoleBar" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 6
+
+[node name="PadR" type="Control" parent="VBox/RoleBar"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="BtnManual" type="Button" parent="VBox/RoleBar"]
+layout_mode = 2
+disabled = true
+text = "Modo: Manual"
+
+[node name="BtnRoleGen" type="Button" parent="VBox/RoleBar"]
+layout_mode = 2
+disabled = true
+visible = false
+text = "Rol: General"
+
+[node name="BtnRoleRep" type="Button" parent="VBox/RoleBar"]
+layout_mode = 2
+disabled = true
+visible = false
+text = "Rol: Reparador"
+
+[node name="BtnRoleHaul" type="Button" parent="VBox/RoleBar"]
+layout_mode = 2
+disabled = true
+visible = false
+text = "Rol: Transportista"
+
+[node name="BtnRoleCraft" type="Button" parent="VBox/RoleBar"]
+layout_mode = 2
+disabled = true
+visible = false
+text = "Rol: Fabricante"
+
+[node name="RoleHint" type="Label" parent="VBox/RoleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7, 0.78, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+
+[node name="TutorialBar" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 72)
+
+[node name="TutMargin" type="MarginContainer" parent="VBox/TutorialBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="TutHBox" type="HBoxContainer" parent="VBox/TutorialBar/TutMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TutText" type="VBoxContainer" parent="VBox/TutorialBar/TutMargin/TutHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TutTitle" type="Label" parent="VBox/TutorialBar/TutMargin/TutHBox/TutText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.55, 0.35, 1)
+theme_override_font_sizes/font_size = 15
+text = "Tutorial"
+
+[node name="TutBody" type="Label" parent="VBox/TutorialBar/TutMargin/TutHBox/TutText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.25, 0.22, 1)
+theme_override_font_sizes/font_size = 13
+text = "..."
+autowrap_mode = 3
+
+[node name="TutButtons" type="VBoxContainer" parent="VBox/TutorialBar/TutMargin/TutHBox"]
+layout_mode = 2
+
+[node name="BtnTutNext" type="Button" parent="VBox/TutorialBar/TutMargin/TutHBox/TutButtons"]
+layout_mode = 2
+text = "Empezar"
+
+[node name="BtnTutSkip" type="Button" parent="VBox/TutorialBar/TutMargin/TutHBox/TutButtons"]
+layout_mode = 2
+text = "Saltar"
+
+[node name="Body" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="GridHost" type="Control" parent="VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="WorldRenderer" type="Control" parent="VBox/Body/GridHost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_world")
+
+[node name="DebugHost" type="Control" parent="VBox/Body"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_stretch_ratio = 0.0
+custom_minimum_size = Vector2(0, 0)
+
+[node name="DebugPanel" parent="VBox/Body/DebugHost" instance=ExtResource("3_debug")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

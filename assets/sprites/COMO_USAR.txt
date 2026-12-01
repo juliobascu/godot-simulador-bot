@@ -1,0 +1,31 @@
+COMO CAMBIAR SPRITES (solo desde Godot)
+========================================
+
+1) Crea una carpeta para tu pack:
+   assets/sprites/packs/mi_pack/
+
+2) Copia ahi tus PNG con estos nombres EXACTOS:
+   human.png  robot.png  tree.png  pine.png
+   rock.png   bush.png   mountain.png  log.png
+   mine.png   market.png panel.png  charger.png
+   smelter.png factory.png warehouse.png
+   grass_0.png grass_1.png grass_2.png grass_3.png
+
+   (No hace falta tenerlos todos; los que falten usan el dibujo procedural.)
+
+3) Abre el archivo:
+   assets/sprites/active_pack.txt
+
+   Escribe UNA sola linea con el nombre de la carpeta, por ejemplo:
+   mi_pack
+
+   Para volver al estilo procedural:
+   builtin
+
+4) En Godot: FileSystem debe mostrar tus PNG (si acaban de pegarse,
+   espera a que importe o pulsa Reimport).
+
+5) Dale Play / reinicia la escena.
+
+En la consola de Godot veras algo como:
+  [SpritePack] Pack 'mi_pack': 12 PNG, 5 fallback
